@@ -867,7 +867,7 @@ and Apache-2.0 <code>LICENSE</code> verified cleanly.</li>
 </section>
 <section id="about"><h2 class="mono eyebrow">About me</h2><div><p>I’m Muhammad Arifin Aziz, an HSC student at St. Joseph Higher Secondary School in Dhaka. Most of my time outside class goes into Shoroyo.</p><p>Some days I’m figuring out which example makes a physics concept click. Other days I’m working on the software that decides what a student sees next.</p></div></section>
 </main>
-<footer id="contact"><p class="mono eyebrow">Get in touch</p><h2><a href="mailto:arifin@shoroyo.com">arifin@shoroyo.com <i class="arrow" aria-hidden="true"></i></a></h2><p class="story">If you’re building something interesting, I’d love to hear about it.</p></footer>
+<footer id="contact"><p class="mono eyebrow">Get in touch</p><h2><a href="mailto:arifin@shoroyo.com">arifin@shoroyo.com <i class="arrow" aria-hidden="true"></i></a></h2><p class="story">Working on something interesting? I’d love to hear about it.</p></footer>
 <div class="end mono"><a href="https://www.instagram.com/ari.1y._/" target="_blank" rel="noopener">Instagram <i class="arrow" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/arifin-aziz-8a1679404/" target="_blank" rel="noopener">LinkedIn <i class="arrow" aria-hidden="true"></i></a><a href="https://github.com/mdarifinaziz-max" target="_blank" rel="noopener">GitHub <i class="arrow" aria-hidden="true"></i></a><a href="#top" class="toTop">Back to top <i class="arrow" aria-hidden="true"></i></a></div>
 </div>
 <script>'use strict';
@@ -1134,7 +1134,13 @@ function setMotion(v){
 motion.onclick=()=>setMotion(!on);
 const preference=()=>setMotion(!reduced.matches);
 if(reduced.addEventListener)reduced.addEventListener('change',preference);else reduced.addListener(preference);
-new ResizeObserver(()=>{let n=Math.min(960,Math.max(415,Math.round(knot.clientWidth*Math.max(1.6,Math.min(2.6,devicePixelRatio||1)))));if(n!==knot.width){knot.width=knot.height=n;wake()}}).observe(knot);
+function fitSculpture(){
+ const n=Math.min(960,Math.max(415,Math.round(knot.clientWidth*Math.max(1.6,Math.min(2.6,devicePixelRatio||1)))));
+ if(n!==knot.width){knot.width=knot.height=n;paint()}
+}
+fitSculpture();
+if(dirty)paint();
+new ResizeObserver(fitSculpture).observe(knot);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;previous=0;if(visible)wake()}).observe(knot);
 document.addEventListener('visibilitychange',()=>{previous=0;wake()});
 knot.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,turn,tilt};knot.setPointerCapture(e.pointerId)};
